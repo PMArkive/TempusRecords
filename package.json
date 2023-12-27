@@ -30,6 +30,7 @@
     "postinstall": "patch-package",
     "prettier": "prettier --write src/.",
     "start": "cd src && node index.js",
+    "dev": "npm run start -- noupload",
     "upload": "npm run start",
     "upload:all": "npm run start -- all",
     "upload:course": "npm run start -- course",

@@ -18,6 +18,11 @@ global.noUpload = false;
 global.backlog = 0;
 global.bufferDays = config.youtube.bufferDays;
 
+function initLite(upload) {
+  noUpload = !upload;
+  global.noUpload = !upload;
+}
+
 async function init(recent, mapName, className, course, bonus, trick, playerId, rankLimit = 10, upload = true) {
   noUpload = !upload;
   runs = [];
@@ -250,6 +255,14 @@ function isLastRun(run) {
   return run.id === runs[runs.length - 1].id;
 }
 
+async function recordRunId(id) {
+  const run = await tempus.getRecordById(id);
+
+  console.log(run);
+
+  recordRun(run);
+}
+
 function recordRun(run) {
   if (!run || !run.player || !run.demo || !run.demo.url || !run.demo.filename) {
     console.log("Missing info in run");
@@ -287,7 +300,8 @@ function recordRun(run) {
       console.log(`WARNING: Uploading existing video '${compressed}'`);
       console.log(`Make sure to delete existing videos if they're corrupted, etc.`);
       // TODO: fix last run with multiple ffmpeg instances
-      youtube.upload(compressed, run);
+        youtube.upload(compressed, run);
+      
     }
 
     skip();
@@ -304,7 +318,8 @@ function recordRun(run) {
       // Upload final output
       if (result === true && (!isCollection || isLastRun(run))) {
         // TODO: fix last run with multiple ffmpeg instances
-        youtube.upload(name, run);
+          youtube.upload(name, run);
+         
       }
     });
 
@@ -470,7 +485,9 @@ function savePlayCommands(filename, commands, cb) {
   });
 }
 
+module.exports.recordRunId = recordRunId;
 module.exports.recordRun = recordRun;
 module.exports.init = init;
+module.exports.initLite = initLite;
 module.exports.skip = skip;
 module.exports.isLastRun = isLastRun;

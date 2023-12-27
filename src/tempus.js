@@ -62,6 +62,34 @@ async function getMapWRs(mapList, filter = true) {
   }
 }
 
+async function getRecordById(recordId) {
+  const query = `
+    {
+      record(id: ${recordId}) {
+        ${RECORD_FIELDS}
+      }
+    }`;
+
+  const result = await graphql(schema, query);
+  if (result.errors) {
+    console.log(`tempus.getRecordById(${recordId}):`);
+    throw result.errors[0];
+  }
+
+  // Add fake "map" split for timer overlay at end
+  let run = result.data.record;
+  run.splits = [
+    {
+      type: "map",
+      zoneindex: 1,
+      duration: run.duration,
+      comparedDuration: null,
+    },
+  ];
+
+  return run;
+}
+
 async function getMapWR(mapName, className, filter = true) {
   const query = `
     {
@@ -532,3 +560,4 @@ exports.getRecordMap = getRecordMap;
 exports.promptAllNames = promptAllNames;
 exports.getPlayerRecords = getPlayerRecords;
 exports.replaceNames = replaceNames;
+exports.getRecordById = getRecordById;

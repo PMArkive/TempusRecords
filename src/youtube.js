@@ -179,6 +179,13 @@ async function upload(file, run) {
   console.log(description);
   fs.writeFileSync(`${config.svr.recordingFolder}/description.txt`, description);
 
+  const title = config.youtube.title
+  .replace("$NAME", run.player.name)
+  .replace("$MAP", run.map.name)
+  .replace("$TIME", utils.secondsToTimeStamp(run.duration));
+
+  console.log(title);
+
   if (noUpload) {
     return;
   }
@@ -226,10 +233,7 @@ async function upload(file, run) {
       {
         resource: {
           snippet: {
-            title: config.youtube.title
-              .replace("$NAME", run.player.name)
-              .replace("$MAP", run.map.name)
-              .replace("$TIME", utils.secondsToTimeStamp(run.duration)),
+            title: title,
             description: description,
             tags: tags,
           },

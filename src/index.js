@@ -69,7 +69,11 @@ async function start() {
   }
 
   rcon.init();
-  demo.init(recent, mapName, className, course, bonus, trick, playerId, rankLimit, upload);
+  demo.initLite(upload);
+  
+  // my when TT: 6818489
+  const recordId = 6818400;
+  await demo.recordRunId(recordId);
 }
 
 start();
